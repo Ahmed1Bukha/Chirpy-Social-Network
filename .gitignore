@@ -1,0 +1,38 @@
+# Binaries for programs and plugins
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Test binaries
+*_test
+
+# Output of `go build`
+*.out
+
+# Dependency caches
+# Go module cache (Go 1.11+)
+/pkg/mod/
+# Old vendor directory (if not using modules)
+/vendor/
+
+# Temporary files
+*~
+*.swp
+*.bak
+
+# IDE/Editor specific files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Log files
+*.log
+
+# Environment variables
+.env
+.env.*
+
+# Build artifacts
+/build/

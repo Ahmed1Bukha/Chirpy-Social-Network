@@ -20,17 +20,17 @@ func main(){
 	}
 	mux := http.NewServeMux()
 	mux.Handle("/app/",cfg.middlewareMetricsInc(http.StripPrefix("/app/",http.FileServer(http.Dir(".")))))
-	mux.HandleFunc("GET /healthz",func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("GET /api/healthz",func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type","text/plain; charset=utf-8")
 		w.WriteHeader(200)
 		w.Write([]byte("OK"))
 	})
-	mux.HandleFunc("GET /metrics",func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("GET /api/metrics",func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(200)
 		hits:= fmt.Sprintf("Hits: %v",cfg.fileserverHits.Load())
 		w.Write([]byte(hits))
 	})
-	mux.HandleFunc("POST /reset",func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("POST /api/reset",func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(200)
 		cfg.fileserverHits.Store(0)
 	})
